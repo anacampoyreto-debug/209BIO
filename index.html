@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Página 209 - Cambio climático</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef6fb;margin:0;color:#1f2937}
+header{background:#14532d;color:white;padding:26px;text-align:center}
+main{max-width:1150px;margin:auto;padding:24px}
+.card{background:white;border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 4px 14px #0001;border-left:9px solid #38bdf8}
+.card.green{border-left-color:#57cc99}.card.orange{border-left-color:#f59e0b}.card.red{border-left-color:#ef4444}
+h2{margin-top:0;color:#17456b}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0 12px;font-size:15px}
+textarea{min-height:85px}
+button{background:#2563eb;color:white;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:5px 5px 8px 0}
+.hidden{display:none;background:#eef6ff;border-radius:12px;padding:12px;margin-top:8px}
+.ok{color:#15803d;font-weight:700}.bad{color:#b91c1c;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+pre{white-space:pre-wrap;background:#f8fafc;border-radius:12px;padding:14px}
+.score{font-size:22px;font-weight:800;color:#17456b}
+</style>
+
+<script>
+let score=0,total=0,done={};
+
+function norm(s){
+return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+}
+
+function show(id){
+document.getElementById(id).style.display='block';
+}
+
+function checkText(id,answers,fb){
+if(done[id]) return;
+total++;
+
+const val=norm(document.getElementById(id).value);
+
+let ok=answers.some(a=>val.includes(norm(a)));
+
+const out=document.getElementById(fb);
+
+if(ok){
+score++;
+out.innerHTML='✅ Correcto';
+out.className='hidden ok';
+}else{
+out.innerHTML='❌ Revisa la idea principal.';
+out.className='hidden bad';
+}
+
+out.style.display='block';
+done[id]=true;
+updateScore();
+}
+
+function checkSelect(id,answer,fb){
+if(done[id]) return;
+total++;
+
+const val=document.getElementById(id).value;
+const out=document.getElementById(fb);
+
+if(val===answer){
+score++;
+out.innerHTML='✅ Correcto';
+out.className='hidden ok';
+}else{
+out.innerHTML='❌ Revisa.';
+out.className='hidden bad';
+}
+
+out.style.display='block';
+done[id]=true;
+updateScore();
+}
+
+function updateScore(){
+document.getElementById('score').innerText=score+' / '+total;
+}
+</script>
+
+</head>
+<body>
+
+<header>
+<h1>🌍 Página 209 - El cambio climático</h1>
+<p>Comprende causas, consecuencias y pensamiento científico.</p>
+</header>
+
+<main>
+
+<div class="card green">
+<h2>1️⃣ Mapa visual</h2>
+
+<pre>
+🌍 Aumento de temperatura
+↓
+🧊 Deshielo
+↓
+🌊 Subida del nivel del mar
+↓
+🌳 Alteraciones en ecosistemas
+↓
+🔥 Más fenómenos extremos
+</pre>
+
+</div>
+
+<div class="card">
+<h2>2️⃣ Esquema semivacío</h2>
+
+<p>El cambio climático produce la fusión del __________.</p>
+
+<input id="q1">
+
+<button onclick="checkText('q1',['hielo'],'f1')">COMPROBAR</button>
+<button onclick="show('r1')">MOSTRAR</button>
+
+<div id="f1" class="hidden"></div>
+
+<div id="r1" class="hidden">
+✅ hielo
+</div>
+
+<hr>
+
+<p>El cambio climático produce subida del nivel del __________.</p>
+
+<input id="q2">
+
+<button onclick="checkText('q2',['mar'],'f2')">COMPROBAR</button>
+<button onclick="show('r2')">MOSTRAR</button>
+
+<div id="f2" class="hidden"></div>
+
+<div id="r2" class="hidden">
+✅ mar
+</div>
+
+<hr>
+
+<p>El cambio climático altera las __________ y los ciclos biológicos.</p>
+
+<input id="q3">
+
+<button onclick="checkText('q3',['biocenosis'],'f3')">COMPROBAR</button>
+<button onclick="show('r3')">MOSTRAR</button>
+
+<div id="f3" class="hidden"></div>
+
+<div id="r3" class="hidden">
+✅ biocenosis
+</div>
+
+</div>
+
+<div class="card orange">
+<h2>3️⃣ Interpreta las imágenes</h2>
+
+<p>¿Qué ocurre en el Océano Ártico?</p>
+
+<textarea id="q4"></textarea>
+
+<button onclick="checkText('q4',['fusion','hielo','deshielo'],'f4')">COMPROBAR</button>
+<button onclick="show('r4')">MOSTRAR RESPUESTA</button>
+
+<div id="f4" class="hidden"></div>
+
+<div id="r4" class="hidden">
+✅ Se produce fusión de la masa de hielo.
+</div>
+
+<hr>
+
+<p>¿Qué ocurre en Kivalina, Alaska?</p>
+
+<textarea id="q5"></textarea>
+
+<button onclick="checkText('q5',['nivel del mar','agua','elevacion'],'f5')">COMPROBAR</button>
+<button onclick="show('r5')">MOSTRAR RESPUESTA</button>
+
+<div id="f5" class="hidden"></div>
+
+<div id="r5" class="hidden">
+✅ Se produce elevación del nivel del mar.
+</div>
+
+</div>
+
+<div class="card">
+<h2>4️⃣ Causa → consecuencia</h2>
+
+<p>Menos hielo →</p>
+
+<select id="s1">
+<option>Selecciona...</option>
+<option>Más calor</option>
+<option>Menos temperatura</option>
+<option>Más nieve siempre</option>
+</select>
+
+<button onclick="checkSelect('s1','Más calor','fs1')">COMPROBAR</button>
+
+<div id="fs1" class="hidden"></div>
+
+<hr>
+
+<p>Más temperatura →</p>
+
+<select id="s2">
+<option>Selecciona...</option>
+<option>Más incendios forestales</option>
+<option>Menos evaporación</option>
+<option>Desaparece el mar</option>
+</select>
+
+<button onclick="checkSelect('s2','Más incendios forestales','fs2')">COMPROBAR</button>
+
+<div id="fs2" class="hidden"></div>
+
+</div>
+
+<div class="card red">
+<h2>5️⃣ Fenómeno aislado o cambio climático</h2>
+
+<p>Una tormenta fuerte aislada...</p>
+
+<select id="s3">
+<option>Selecciona...</option>
+<option>Demuestra por sí sola el cambio climático</option>
+<option>No demuestra por sí sola el cambio climático</option>
+</select>
+
+<button onclick="checkSelect('s3','No demuestra por sí sola el cambio climático','fs3')">COMPROBAR</button>
+
+<div id="fs3" class="hidden"></div>
+
+<hr>
+
+<p>El aumento continuo de fenómenos extremos durante años...</p>
+
+<select id="s4">
+<option>Selecciona...</option>
+<option>Puede relacionarse con el cambio climático</option>
+<option>No tiene relación nunca</option>
+</select>
+
+<button onclick="checkSelect('s4','Puede relacionarse con el cambio climático','fs4')">COMPROBAR</button>
+
+<div id="fs4" class="hidden"></div>
+
+</div>
+
+<div class="card red">
+<h2>6️⃣ Detecta el error</h2>
+
+<p>“Una ola de frío demuestra que no existe el cambio climático.”</p>
+
+<textarea id="q6"></textarea>
+
+<button onclick="checkText('q6',['aislado','fenomeno','no demuestra'],'f6')">COMPROBAR</button>
+<button onclick="show('r6')">MOSTRAR CORRECCIÓN</button>
+
+<div id="f6" class="hidden"></div>
+
+<div id="r6" class="hidden">
+❌ Error: un fenómeno aislado no demuestra ni niega por sí solo el cambio climático.
+</div>
+
+</div>
+
+<div class="card orange">
+<h2>7️⃣ Pensamiento crítico</h2>
+
+<p>¿Por qué el aumento de temperatura puede producir más incendios forestales?</p>
+
+<textarea id="q7"></textarea>
+
+<button onclick="checkText('q7',['calor','sequedad','vegetacion','incendios'],'f7')">COMPROBAR</button>
+<button onclick="show('r7')">MOSTRAR IDEA</button>
+
+<div id="f7" class="hidden"></div>
+
+<div id="r7" class="hidden">
+💡 Porque el calor y la sequedad favorecen que la vegetación arda con más facilidad.
+</div>
+
+</div>
+
+<div class="card">
+<h2>8️⃣ Ordena el proceso</h2>
+
+<textarea placeholder="Ordena: aumento temperatura → deshielo → subida nivel del mar"></textarea>
+
+<button onclick="show('r8')">MOSTRAR ORDEN</button>
+
+<div id="r8" class="hidden">
+🌍 aumento temperatura → 🧊 deshielo → 🌊 subida nivel del mar
+</div>
+
+</div>
+
+<div class="card green">
+<h2>9️⃣ Efectos en los seres vivos</h2>
+
+<p>¿Qué ocurre con las aves del Amazonas?</p>
+
+<textarea id="q8"></textarea>
+
+<button onclick="checkText('q8',['migracion','ciclos biologicos','tamano','anatomicos'],'f8')">COMPROBAR</button>
+<button onclick="show('r9')">MOSTRAR RESPUESTA</button>
+
+<div id="f8" class="hidden"></div>
+
+<div id="r9" class="hidden">
+✅ Cambian sus migraciones, ciclos biológicos y aspectos anatómicos.
+</div>
+
+</div>
+
+<div class="card red">
+<h2>🔟 Examen final con puntuación</h2>
+
+<p>1. ¿Qué es el cambio climático?</p>
+
+<textarea id="e1"></textarea>
+
+<button onclick="checkText('e1',['temperatura','clima','cambio'],'fe1')">COMPROBAR</button>
+
+<div id="fe1" class="hidden"></div>
+
+<hr>
+
+<p>2. ¿Qué provoca el deshielo?</p>
+
+<input id="e2">
+
+<button onclick="checkText('e2',['subida','nivel del mar'],'fe2')">COMPROBAR</button>
+
+<div id="fe2" class="hidden"></div>
+
+<hr>
+
+<p>3. ¿Qué ocurre si aumenta la temperatura del mar?</p>
+
+<textarea id="e3"></textarea>
+
+<button onclick="checkText('e3',['subida','nivel del mar','volumen'],'fe3')">COMPROBAR</button>
+
+<div id="fe3" class="hidden"></div>
+
+<hr>
+
+<p>4. ¿Por qué no se puede demostrar el cambio climático con un único fenómeno?</p>
+
+<textarea id="e4"></textarea>
+
+<button onclick="checkText('e4',['aislado','periodos amplios','tiempo'],'fe4')">COMPROBAR</button>
+
+<div id="fe4" class="hidden"></div>
+
+<hr>
+
+<p class="score">
+Puntuación: <span id="score">0 / 0</span>
+</p>
+
+</div>
+
+</main>
+
+</body>
+</html>
